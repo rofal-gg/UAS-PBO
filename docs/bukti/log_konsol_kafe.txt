@@ -1,0 +1,40 @@
+=== BUKTI EKSEKUSI KONSOL kafe.py ===
+Waktu lokal     : 2026-11-29T21:30:23+07:00
+Perintah        : py -3.14 kafe.py
+Input menu      : 4 (Operasional), 2 (Laporan), 7 (Simpan + Keluar)
+Interpreter     : 3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]
+Platform        : Windows-11-10.0.26200-SP0
+SHA256 kafe.py  : 1ddcdcc0325decc6056d5d4309508e507b47895779b27525ce0a882965f8b2cf
+Catatan         : dijalankan di direktori sementara; data/karyawan.json asli tidak diubah
+SHA256 data awal: cd4e1e2140a1e0b1641bf4d2a824bf83bdeb69b62ab43688b6fd19320c773892
+
+--- KELUARAN STDOUT/STDERR ---
+
+=== Laporan Belbel Cafe ===
+- Shift Pagi
+  sakhiy (W01) | Mengantar pesanan ke meja. | gaji:1000000.0 | poin:0 | Tersenyum dan menyapa pelanggan.
+--- Laporan Pemecatan ---
+  (belum ada yang dipecat)
+=== Operasional Belbel Cafe ===
+>> Shift Pagi (1 orang)
+   - sakhiy (Waiter): Mengantar pesanan ke meja.
+
+1 Tambah | 2 Laporan | 3 Evaluasi | 4 Operasional | 5 Shift | 6 Gaji | 7 Simpan+Keluar
+Pilih 1-7: === Operasional Belbel Cafe ===
+>> Shift Pagi (1 orang)
+   - sakhiy (Waiter): Mengantar pesanan ke meja.
+
+1 Tambah | 2 Laporan | 3 Evaluasi | 4 Operasional | 5 Shift | 6 Gaji | 7 Simpan+Keluar
+Pilih 1-7: === Laporan Belbel Cafe ===
+- Shift Pagi
+  sakhiy (W01) | Mengantar pesanan ke meja. | gaji:1000000.0 | poin:0 | Tersenyum dan menyapa pelanggan.
+--- Laporan Pemecatan ---
+  (belum ada yang dipecat)
+
+1 Tambah | 2 Laporan | 3 Evaluasi | 4 Operasional | 5 Shift | 6 Gaji | 7 Simpan+Keluar
+Pilih 1-7: Tersimpan di data/karyawan.json
+
+--- AKHIR KELUARAN ---
+Kode keluar     : 0
+SHA256 data asli setelah eksekusi: cd4e1e2140a1e0b1641bf4d2a824bf83bdeb69b62ab43688b6fd19320c773892
+Waktu selesai   : 2026-11-29T21:30:23+07:00

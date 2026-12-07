@@ -1,0 +1,18 @@
+{
+  "nama_cafe": "Belbel Cafe",
+  "shift": [
+    {
+      "nama": "Pagi",
+      "isi": [
+        {
+          "peran": "Waiter",
+          "nama": "sakhiy",
+          "id": "W01",
+          "gaji": 1000000.0,
+          "poin": 0
+        }
+      ]
+    }
+  ],
+  "pecat": []
+}

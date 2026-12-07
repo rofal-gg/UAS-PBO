@@ -1,0 +1,29 @@
+=== BUKTI EKSEKUSI LANGSUNG ===
+Waktu lokal     : 2026-11-29T21:29:52+07:00
+Perintah        : py -3.14 docs/bukti/buat_grafik.py
+Interpreter     : 3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]
+Platform        : Windows-11-10.0.26200-SP0
+Direktori kerja : C:\Users\achsony\Documents\PBO\project UAS paper
+SHA256 skrip    : fa95cd4e61f37ba1ff51638aeb70a6837e2a177e65ca57e3a7b70e4cd9bb2963
+SHA256 bench_kafe.py       : bb6c15cef5d14f66087983f0ce6c3a2582c9ef266056b65ea5d2b7f374027d77
+SHA256 hasil_benchmark.json: 298fec84108dace325ad6662170be26bb629e1305976793c6a59afa3e5d4d764
+SHA256 buat_grafik.py      : fa95cd4e61f37ba1ff51638aeb70a6837e2a177e65ca57e3a7b70e4cd9bb2963
+SHA256 buat_paper.py       : e3b459e80c44e25fe141e61a4a74db9e49cf59fdbcb5ca2d6409db4ac7957def
+SHA256 kafe.py                         : 1ddcdcc0325decc6056d5d4309508e507b47895779b27525ce0a882965f8b2cf
+SHA256 gui_kafe.py                     : ee5c271b3a319a22f1432670d47d5e2a8affbddcf2944c3d008271044a639e90
+SHA256 docs/kode_sebelum/kafe.py       : 32ac1e9fbdb7cf8020547ded09f32b34ba768ce8a0251273eef31375b3b4555e
+SHA256 docs/kode_sebelum/gui_kafe.py   : b0b1d2f8f18d8ad90be01829877bd08ec1c417dc7075ebde3ab2054663464760
+
+--- KELUARAN STDOUT/STDERR ---
+
+ tersimpan gambar1_waktu4.png
+ tersimpan gambar2_waktu12.png
+ tersimpan gambar3_rasio.png
+ tersimpan gambar4_memori.png
+ tersimpan gambar5_struktur.png
+ tersimpan gambar6_posisi.png
+
+--- AKHIR KELUARAN ---
+Kode keluar     : 0
+SHA256 hasil akhir : 298fec84108dace325ad6662170be26bb629e1305976793c6a59afa3e5d4d764
+Waktu selesai   : 2026-11-29T21:29:53+07:00

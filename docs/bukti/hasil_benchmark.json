@@ -1,0 +1,637 @@
+{
+  "info": {
+    "python": "3.14.7",
+    "sistem": "Windows-11-10.0.26200-SP0",
+    "prosesor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+    "resolusi_perf_counter_s": 1e-07,
+    "n_objek": 8000,
+    "pengulangan": 11,
+    "pengulangan_memori": 7,
+    "bootstrap": 2000,
+    "benih": 20261129,
+    "periode_gc": "gc.disable() hanya selama satu putaran pengukuran",
+    "determinisme_data": "nama, ID, gaji, dan peran dibangun secara deterministik",
+    "perintah": "py -3.14 docs/bukti/bench_kafe.py",
+    "peran_default": [
+      "Waiter",
+      "Kasir",
+      "Baker",
+      "Barista"
+    ],
+    "peran_skenario_loop": [
+      "Waiter",
+      "Kasir",
+      "Baker",
+      "Barista",
+      "Cleaning",
+      "Security",
+      "Supervisor",
+      "Chef",
+      "Host",
+      "Busser",
+      "Delivery",
+      "Intern"
+    ]
+  },
+  "waktu_4_peran": {
+    "sebelum": {
+      "us_per_objek": [
+        1.3211,
+        0.9388,
+        1.1932,
+        0.6891,
+        0.6649,
+        0.8241,
+        1.8215,
+        1.7325,
+        1.2372,
+        0.865,
+        0.6828
+      ],
+      "rata_rata_us": 1.0882,
+      "median_us": 0.9388,
+      "simpangan_us": 0.3914,
+      "minimum_us": 0.6649,
+      "maksimum_us": 1.8215
+    },
+    "sesudah": {
+      "us_per_objek": [
+        1.5378,
+        0.7849,
+        0.9521,
+        0.9782,
+        0.85,
+        0.7818,
+        3.2915,
+        2.3672,
+        1.059,
+        0.7858,
+        0.8399
+      ],
+      "rata_rata_us": 1.2935,
+      "median_us": 0.9521,
+      "simpangan_us": 0.7779,
+      "minimum_us": 0.7818,
+      "maksimum_us": 3.2915
+    },
+    "rasio_sesudah_per_sebelum": 1.1641,
+    "pasangan": [
+      [
+        1.3211,
+        1.5378
+      ],
+      [
+        0.9388,
+        0.7849
+      ],
+      [
+        1.1932,
+        0.9521
+      ],
+      [
+        0.6891,
+        0.9782
+      ],
+      [
+        0.6649,
+        0.85
+      ],
+      [
+        0.8241,
+        0.7818
+      ],
+      [
+        1.8215,
+        3.2915
+      ],
+      [
+        1.7325,
+        2.3672
+      ],
+      [
+        1.2372,
+        1.059
+      ],
+      [
+        0.865,
+        0.7858
+      ],
+      [
+        0.6828,
+        0.8399
+      ]
+    ],
+    "ci95_rasio": {
+      "ci95_rendah": 0.6789,
+      "ci95_tinggi": 1.551,
+      "ulangan": 2000,
+      "benih": 20261129
+    },
+    "uji_tanda": {
+      "lebih_lambat": 6,
+      "lebih_cepat": 5,
+      "p_dua_sisi": 1.0
+    }
+  },
+  "sensitivitas_posisi": {
+    "awal": {
+      "peran_target": "Waiter",
+      "indeks": 0,
+      "ukuran": {
+        "sebelum": {
+          "us_per_objek": [
+            1.165,
+            0.4451,
+            0.4654,
+            0.5269,
+            0.4091,
+            0.6271,
+            0.8617,
+            0.6951,
+            0.4476,
+            0.5483,
+            0.7754
+          ],
+          "rata_rata_us": 0.6333,
+          "median_us": 0.5483,
+          "simpangan_us": 0.2187,
+          "minimum_us": 0.4091,
+          "maksimum_us": 1.165
+        },
+        "sesudah": {
+          "us_per_objek": [
+            1.0456,
+            0.7351,
+            0.7001,
+            0.833,
+            0.7097,
+            0.5342,
+            0.6657,
+            0.8832,
+            0.9723,
+            0.5693,
+            0.6408
+          ],
+          "rata_rata_us": 0.7536,
+          "median_us": 0.7097,
+          "simpangan_us": 0.1549,
+          "minimum_us": 0.5342,
+          "maksimum_us": 1.0456
+        },
+        "rasio_sesudah_per_sebelum": 1.2707,
+        "pasangan": [
+          [
+            1.165,
+            1.0456
+          ],
+          [
+            0.4451,
+            0.7351
+          ],
+          [
+            0.4654,
+            0.7001
+          ],
+          [
+            0.5269,
+            0.833
+          ],
+          [
+            0.4091,
+            0.7097
+          ],
+          [
+            0.6271,
+            0.5342
+          ],
+          [
+            0.8617,
+            0.6657
+          ],
+          [
+            0.6951,
+            0.8832
+          ],
+          [
+            0.4476,
+            0.9723
+          ],
+          [
+            0.5483,
+            0.5693
+          ],
+          [
+            0.7754,
+            0.6408
+          ]
+        ],
+        "ci95_rasio": {
+          "ci95_rendah": 0.948,
+          "ci95_tinggi": 1.6108,
+          "ulangan": 2000,
+          "benih": 20261129
+        },
+        "uji_tanda": {
+          "lebih_lambat": 7,
+          "lebih_cepat": 4,
+          "p_dua_sisi": 0.5488
+        }
+      }
+    },
+    "tengah": {
+      "peran_target": "Supervisor",
+      "indeks": 6,
+      "ukuran": {
+        "sebelum": {
+          "us_per_objek": [
+            0.5301,
+            0.5222,
+            0.5591,
+            0.5307,
+            0.8614,
+            0.5729,
+            0.5476,
+            0.5853,
+            0.612,
+            0.7167,
+            0.9896
+          ],
+          "rata_rata_us": 0.6389,
+          "median_us": 0.5729,
+          "simpangan_us": 0.1472,
+          "minimum_us": 0.5222,
+          "maksimum_us": 0.9896
+        },
+        "sesudah": {
+          "us_per_objek": [
+            0.5515,
+            0.71,
+            0.5619,
+            0.5312,
+            0.5746,
+            0.6632,
+            0.8617,
+            0.5323,
+            0.5427,
+            0.5715,
+            0.724
+          ],
+          "rata_rata_us": 0.6204,
+          "median_us": 0.5715,
+          "simpangan_us": 0.1015,
+          "minimum_us": 0.5312,
+          "maksimum_us": 0.8617
+        },
+        "rasio_sesudah_per_sebelum": 1.0009,
+        "pasangan": [
+          [
+            0.5301,
+            0.5515
+          ],
+          [
+            0.5222,
+            0.71
+          ],
+          [
+            0.5591,
+            0.5619
+          ],
+          [
+            0.5307,
+            0.5312
+          ],
+          [
+            0.8614,
+            0.5746
+          ],
+          [
+            0.5729,
+            0.6632
+          ],
+          [
+            0.5476,
+            0.8617
+          ],
+          [
+            0.5853,
+            0.5323
+          ],
+          [
+            0.612,
+            0.5427
+          ],
+          [
+            0.7167,
+            0.5715
+          ],
+          [
+            0.9896,
+            0.724
+          ]
+        ],
+        "ci95_rasio": {
+          "ci95_rendah": 0.868,
+          "ci95_tinggi": 1.183,
+          "ulangan": 2000,
+          "benih": 20261129
+        },
+        "uji_tanda": {
+          "lebih_lambat": 6,
+          "lebih_cepat": 5,
+          "p_dua_sisi": 1.0
+        }
+      }
+    },
+    "akhir": {
+      "peran_target": "Intern",
+      "indeks": 11,
+      "ukuran": {
+        "sebelum": {
+          "us_per_objek": [
+            0.6873,
+            1.5616,
+            1.8955,
+            1.6568,
+            1.9436,
+            1.3718,
+            1.3325,
+            1.2438,
+            0.9124,
+            0.8176,
+            9.0229
+          ],
+          "rata_rata_us": 2.0405,
+          "median_us": 1.3718,
+          "simpangan_us": 2.243,
+          "minimum_us": 0.6873,
+          "maksimum_us": 9.0229
+        },
+        "sesudah": {
+          "us_per_objek": [
+            0.9941,
+            1.1416,
+            1.5233,
+            1.661,
+            1.0928,
+            1.366,
+            2.6859,
+            0.7843,
+            0.886,
+            2.0255,
+            1.0897
+          ],
+          "rata_rata_us": 1.3864,
+          "median_us": 1.1416,
+          "simpangan_us": 0.5388,
+          "minimum_us": 0.7843,
+          "maksimum_us": 2.6859
+        },
+        "rasio_sesudah_per_sebelum": 0.9711,
+        "pasangan": [
+          [
+            0.6873,
+            0.9941
+          ],
+          [
+            1.5616,
+            1.1416
+          ],
+          [
+            1.8955,
+            1.5233
+          ],
+          [
+            1.6568,
+            1.661
+          ],
+          [
+            1.9436,
+            1.0928
+          ],
+          [
+            1.3718,
+            1.366
+          ],
+          [
+            1.3325,
+            2.6859
+          ],
+          [
+            1.2438,
+            0.7843
+          ],
+          [
+            0.9124,
+            0.886
+          ],
+          [
+            0.8176,
+            2.0255
+          ],
+          [
+            9.0229,
+            1.0897
+          ]
+        ],
+        "ci95_rasio": {
+          "ci95_rendah": 0.6,
+          "ci95_tinggi": 1.3963,
+          "ulangan": 2000,
+          "benih": 20261129
+        },
+        "uji_tanda": {
+          "lebih_lambat": 4,
+          "lebih_cepat": 7,
+          "p_dua_sisi": 0.5488
+        }
+      }
+    }
+  },
+  "waktu_12_peran": {
+    "sebelum": {
+      "us_per_objek": [
+        0.6873,
+        1.5616,
+        1.8955,
+        1.6568,
+        1.9436,
+        1.3718,
+        1.3325,
+        1.2438,
+        0.9124,
+        0.8176,
+        9.0229
+      ],
+      "rata_rata_us": 2.0405,
+      "median_us": 1.3718,
+      "simpangan_us": 2.243,
+      "minimum_us": 0.6873,
+      "maksimum_us": 9.0229
+    },
+    "sesudah": {
+      "us_per_objek": [
+        0.9941,
+        1.1416,
+        1.5233,
+        1.661,
+        1.0928,
+        1.366,
+        2.6859,
+        0.7843,
+        0.886,
+        2.0255,
+        1.0897
+      ],
+      "rata_rata_us": 1.3864,
+      "median_us": 1.1416,
+      "simpangan_us": 0.5388,
+      "minimum_us": 0.7843,
+      "maksimum_us": 2.6859
+    },
+    "rasio_sesudah_per_sebelum": 0.9711,
+    "pasangan": [
+      [
+        0.6873,
+        0.9941
+      ],
+      [
+        1.5616,
+        1.1416
+      ],
+      [
+        1.8955,
+        1.5233
+      ],
+      [
+        1.6568,
+        1.661
+      ],
+      [
+        1.9436,
+        1.0928
+      ],
+      [
+        1.3718,
+        1.366
+      ],
+      [
+        1.3325,
+        2.6859
+      ],
+      [
+        1.2438,
+        0.7843
+      ],
+      [
+        0.9124,
+        0.886
+      ],
+      [
+        0.8176,
+        2.0255
+      ],
+      [
+        9.0229,
+        1.0897
+      ]
+    ],
+    "ci95_rasio": {
+      "ci95_rendah": 0.6,
+      "ci95_tinggi": 1.3963,
+      "ulangan": 2000,
+      "benih": 20261129
+    },
+    "uji_tanda": {
+      "lebih_lambat": 4,
+      "lebih_cepat": 7,
+      "p_dua_sisi": 0.5488
+    }
+  },
+  "memori": {
+    "sebelum": {
+      "kib_per_pengukuran": [
+        909.64,
+        909.64,
+        909.64,
+        909.64,
+        909.64,
+        909.64,
+        909.64
+      ],
+      "median_kib": 909.64,
+      "minimum_kib": 909.64,
+      "maksimum_kib": 909.64
+    },
+    "sesudah": {
+      "kib_per_pengukuran": [
+        909.71,
+        909.71,
+        909.71,
+        909.71,
+        909.71,
+        909.71,
+        909.71
+      ],
+      "median_kib": 909.71,
+      "minimum_kib": 909.71,
+      "maksimum_kib": 909.71
+    }
+  },
+  "struktur": {
+    "if_pemilihan_peran": {
+      "sebelum": 12,
+      "sesudah": 6
+    },
+    "konstruktor_langsung_di_menu_dan_gui": {
+      "sebelum": 8,
+      "sesudah": 0
+    },
+    "akses_atribut_internal_lintas_kelas": {
+      "sebelum": 15,
+      "sesudah": 15
+    }
+  },
+  "kesetaraan": {
+    "laporan_sama": true,
+    "operasional_sama": true,
+    "evaluasi_sama": true,
+    "json_sama": true
+  },
+  "bobot_teratur": {
+    "kenaikan": 10,
+    "batas": 50,
+    "poin_akhir": 50,
+    "pesan_terakhir": "Pak Anton menilai Uji poin=50 (DIPECAT)"
+  },
+  "ringkasan": {
+    "rasio_4_peran": 1.1641,
+    "ci95_4_peran": {
+      "ci95_rendah": 0.6789,
+      "ci95_tinggi": 1.551,
+      "ulangan": 2000,
+      "benih": 20261129
+    },
+    "uji_tanda_4_peran": {
+      "lebih_lambat": 6,
+      "lebih_cepat": 5,
+      "p_dua_sisi": 1.0
+    },
+    "rasio_posisi": {
+      "awal": 1.2707,
+      "tengah": 1.0009,
+      "akhir": 0.9711
+    },
+    "ci95_posisi_akhir": {
+      "ci95_rendah": 0.6,
+      "ci95_tinggi": 1.3963,
+      "ulangan": 2000,
+      "benih": 20261129
+    },
+    "uji_tanda_posisi_akhir": {
+      "lebih_lambat": 4,
+      "lebih_cepat": 7,
+      "p_dua_sisi": 0.5488
+    },
+    "selisih_median_memori_kib": 0.07
+  }
+}

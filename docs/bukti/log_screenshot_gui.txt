@@ -1,0 +1,17 @@
+=== BUKTI RUNTIME GUI ===
+Waktu lokal      : 2026-11-29T21:30:45+07:00
+Perintah         : C:\Users\achsony\Documents\Pemrograman Dekstop\venv39\Scripts\pythonw.exe gui_kafe.py
+SHA256 gui_kafe  : ee5c271b3a319a22f1432670d47d5e2a8affbddcf2944c3d008271044a639e90
+SHA256 kafe.py   : 1ddcdcc0325decc6056d5d4309508e507b47895779b27525ce0a882965f8b2cf
+PID GUI          : 4608
+Jendela depan    : 9441356
+Ukuran gambar    : (1920, 1080)
+Simpangan abu-abu: 104.96
+Rentang abu-abu  : (0, 255)
+Hasil           : BERHASIL — screenshot_gui_kafe.png
+Kode keluar GUI  : 1
+
+--- KELUARAN GUI ---
+C:\Users\achsony\Documents\PBO\project UAS paper\gui_kafe.py:311: DeprecationWarning: sipPyTypeDict() is deprecated, the extension module should use sipPyTypeDictRef() instead
+  super().__init__()
+Waktu selesai    : 2026-11-29T21:30:53+07:00
