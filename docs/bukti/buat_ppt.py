@@ -266,8 +266,9 @@ tabel(s, 0.62, 1.52, 12.09, 4.82,
            "Daftar masalah yang diperbaiki + format IEEE: abstract, section bernomor, tabel, referensi.",
            "Sumber internal, bukan jurnal; hanya pembanding lokal."],
       ], [2.28, 3.70, 3.53, 2.58], 10.5)
-teks(s, 0.62, 6.45, 12.1, 0.35,
-     "Kunci: yang dipindahkan adalah cara mengukur dan disiplin bukti — bukan angka hasil jurnal lain.",
+teks(s, 0.62, 6.38, 12.1, 0.64,
+     "Kunci: jurnal memberi cara mengukur dan disiplin bukti; kode registry/aturan/facade ditulis sendiri\n"
+     "berdasarkan definisi GoF [1] — bukan disalin dari jurnal.",
      11.5, F_TUBUH, NAVY, True)
 
 # ---------------------------------------------------------------- 5. Proses

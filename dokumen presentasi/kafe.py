@@ -1,6 +1,31 @@
 import json
 from abc import ABC, abstractmethod
 
+# 0. Aturan evaluasi yang dapat diatur (menggantikan literal +25 dan 100)
+class AturanEvaluasi:
+    def __init__(self, kenaikan=25, batas=100):
+        self.kenaikan = kenaikan
+        self.batas = batas
+
+    def ke_dict(self):
+        return {"kenaikan": self.kenaikan, "batas": self.batas}
+
+
+def muat_aturan(path="data/aturan.json"):
+    """Muat bobot evaluasi dari JSON bila tersedia, dengan nilai awal 25/100."""
+    aturan = AturanEvaluasi()
+    try:
+        f = open(path, "r")
+        data = json.load(f)
+        f.close()
+        k = data.get("kenaikan", aturan.kenaikan)
+        b = data.get("batas", aturan.batas)
+        if isinstance(k, (int, float)) and isinstance(b, (int, float)) and k > 0 and b > 0:
+            return AturanEvaluasi(k, b)
+    except Exception:
+        pass
+    return aturan
+
 # 1. Induk abstrak (kontrak kosong)
 class Pegawai(ABC):
     def __init__(self, nama, id_pegawai, gaji):
@@ -68,25 +93,36 @@ class Barista(BackOfHouse):
         d["spesialisasi"] = self.spesialisasi
         return d
 
-# Pembangun ulang dari JSON (tanpa decorator)
+# 8. Pendaftar peran (registry) -> satu titik pemilihan kelas konkret
+DAFTAR_PERAN = {
+    "Waiter": (Waiter, None),
+    "Kasir": (Kasir, None),
+    "Baker": (Baker, "Pastry"),
+    "Barista": (Barista, "Menyeduh Kopi"),
+}
+
+# Pembangun ulang dari JSON (tanpa if/elif, lookup registry)
 def buat_pegawai(d):
-    r = d.get("peran", "Waiter")
-    p = None
-    if r == "Baker":
-        p = Baker(d["nama"], d["id"], d["gaji"], d.get("spesialisasi", "Pastry"))
-    elif r == "Kasir":
-        p = Kasir(d["nama"], d["id"], d["gaji"])
-    elif r == "Barista":
-        p = Barista(d["nama"], d["id"], d["gaji"], d.get("spesialisasi", "Menyeduh Kopi"))
-    elif r == "Waiter":
-        p = Waiter(d["nama"], d["id"], d["gaji"])
-    else:
-        print("Peringatan: peran '" + str(r) + "' tidak dikenal, dianggap Waiter.")
-        p = Waiter(d["nama"], d["id"], d["gaji"])
+    peran = d.get("peran", "Waiter")
+    kelas, spes_default = DAFTAR_PERAN.get(peran, DAFTAR_PERAN["Waiter"])
+    if peran not in DAFTAR_PERAN:
+        print("Peringatan: peran '" + str(peran) + "' tidak dikenal, dianggap Waiter.")
+    args = [d["nama"], d["id"], d["gaji"]]
+    if spes_default is not None:
+        args.append(d.get("spesialisasi", spes_default))
+    p = kelas(*args)
     p._poin = d.get("poin", 0)
     return p
 
-# 8. Wadah (aggregation)
+
+def buat_dari_form(nama, ide, gaji, peran, spes=None):
+    """Satu jalur pembuatan objek untuk menu CLI dan GUI."""
+    d = {"peran": peran, "nama": nama, "id": ide, "gaji": gaji}
+    if spes is not None:
+        d["spesialisasi"] = spes
+    return buat_pegawai(d)
+
+# 9. Wadah (aggregation)
 class ShiftKerja:
     def __init__(self, nama_shift):
         self.nama_shift = nama_shift
@@ -116,33 +152,34 @@ def buat_shift(d):
         s.tambah(buat_pegawai(item))
     return s
 
-# 9. Pengawas (dependency ke Pegawai)
+# 10. Pengawas (dependency ke Pegawai)
 class StoreManager:
-    def __init__(self, nama):
+    def __init__(self, nama, aturan=None):
         self.nama = nama
+        self.aturan = aturan if aturan is not None else AturanEvaluasi()
     def evaluasi(self, p):
-        # Poin naik +25 per evaluasi, 0 -> 25 -> 50 -> 75 -> 100
-        if p._poin < 100:
-            p._poin = p._poin + 25
-            if p._poin > 100:
-                p._poin = 100
-        if p._poin >= 100:
-            return self.nama + " menilai " + p.nama + " poin=100 (DIPECAT)"
+        # Poin naik sesuai bobot yang diatur (bawaan: +25 per evaluasi, 0 -> 100)
+        if p._poin < self.aturan.batas:
+            p._poin = p._poin + self.aturan.kenaikan
+            if p._poin > self.aturan.batas:
+                p._poin = self.aturan.batas
+        if p._poin >= self.aturan.batas:
+            return self.nama + " menilai " + p.nama + " poin=" + str(self.aturan.batas) + " (DIPECAT)"
         return self.nama + " menilai " + p.nama + " poin=" + str(p._poin)
     def pecat(self, cafe, id_pegawai, tanggal):
         for s in cafe.jadwal:
             p = s.cari(id_pegawai)
             if p is not None:
-                if p._poin >= 100:
+                if p._poin >= self.aturan.batas:
                     s.hapus(id_pegawai)
                     data = p.ke_dict()
                     data["tanggal_pecat"] = tanggal
                     cafe.riwayat_pecat.append(data)
                     return p.nama + " (" + id_pegawai + ") DIPECAT tgl " + tanggal + " dan dihapus dari shift " + s.nama_shift
-                return p.nama + " belum bisa dipecat, poin=" + str(p._poin) + " (batas 100)"
+                return p.nama + " belum bisa dipecat, poin=" + str(p._poin) + " (batas " + str(self.aturan.batas) + ")"
         return "ID tidak ketemu."
 
-# 10. Koordinator (composition ke Shift)
+# 11. Koordinator (composition ke Shift)
 class SistemCafe:
     def __init__(self, nama_cafe):
         self.nama_cafe = nama_cafe
@@ -161,27 +198,41 @@ class SistemCafe:
             if p is not None:
                 return p
         return None
-    def operasional(self):
-        print("=== Operasional " + self.nama_cafe + " ===")
+    def tambah_pegawai(self, orang, nama_shift):
+        """Facade: masukkan objek ke shift, buat shift bila belum ada."""
+        shift = self.cari_shift(nama_shift)
+        if shift is None:
+            shift = ShiftKerja(nama_shift)
+            self.atur_shift(shift)
+        shift.tambah(orang)
+        return shift
+    def teks_operasional(self):
+        garis = ["=== Operasional " + self.nama_cafe + " ==="]
         for s in self.jadwal:
-            print(">> Shift " + s.nama_shift + " (" + str(len(s.daftar)) + " orang)")
+            garis.append(">> Shift " + s.nama_shift + " (" + str(len(s.daftar)) + " orang)")
             if len(s.daftar) == 0:
-                print("   (belum ada pegawai)")
+                garis.append("   (belum ada pegawai)")
             for p in s.daftar:
-                print("   - " + p.nama + " (" + p.__class__.__name__ + "): " + str(p.aktivitas()))
-    def laporan(self):
-        print("=== Laporan " + self.nama_cafe + " ===")
+                garis.append("   - " + p.nama + " (" + p.__class__.__name__ + "): " + str(p.aktivitas()))
+        return "\n".join(garis) + "\n"
+    def teks_laporan(self):
+        garis = ["=== Laporan " + self.nama_cafe + " ==="]
         for s in self.jadwal:
-            print("- Shift " + s.nama_shift)
+            garis.append("- Shift " + s.nama_shift)
             for p in s.daftar:
-                print("  " + p.info() + " | " + p.layani())
-        print("--- Laporan Pemecatan ---")
+                garis.append("  " + p.info() + " | " + p.layani())
+        garis.append("--- Laporan Pemecatan ---")
         if len(self.riwayat_pecat) == 0:
-            print("  (belum ada yang dipecat)")
+            garis.append("  (belum ada yang dipecat)")
         for d in self.riwayat_pecat:
-            print("  " + d["nama"] + " (" + d["id"] + ") DIPECAT tgl " + d.get("tanggal_pecat", "-"))
+            garis.append("  " + d["nama"] + " (" + d["id"] + ") DIPECAT tgl " + d.get("tanggal_pecat", "-"))
+        return "\n".join(garis) + "\n"
+    def operasional(self):
+        print(self.teks_operasional(), end="")
+    def laporan(self):
+        print(self.teks_laporan(), end="")
 
-# 11. Penyimpanan JSON (metode biasa, tanpa dekorator)
+# 12. Penyimpanan JSON (metode biasa, tanpa dekorator)
 class DatabaseJSON:
     def __init__(self, path):
         self.path = path
@@ -290,32 +341,20 @@ def menu(cafe, manager, db):
                 continue
             print("Peran: 1 Waiter 2 Kasir 3 Baker 4 Barista")
             r = input("Pilih peran: ")
-            orang = None
-            if r == "3":
-                spes = input("Spesialisasi Baker: ")
-                if spes == "":
-                    spes = "Pastry"
-                orang = Baker(nama, ide, gaji, spes)
-            elif r == "2":
-                orang = Kasir(nama, ide, gaji)
-            elif r == "4":
-                spes = input("Spesialisasi Barista (kosongkan = Menyeduh Kopi): ").strip()
-                if spes == "":
-                    spes = "Menyeduh Kopi"
-                orang = Barista(nama, ide, gaji, spes)
-            else:
-                orang = Waiter(nama, ide, gaji)
+            peran = {"1": "Waiter", "2": "Kasir", "3": "Baker", "4": "Barista"}.get(r, "Waiter")
+            spes = None
+            if peran == "Baker":
+                spes = input("Spesialisasi Baker: ").strip() or "Pastry"
+            elif peran == "Barista":
+                spes = input("Spesialisasi Barista (kosongkan = Menyeduh Kopi): ").strip() or "Menyeduh Kopi"
+            orang = buat_dari_form(nama, ide, gaji, peran, spes)
             print("Shift ada:", ", ".join([s.nama_shift for s in cafe.jadwal]))
             ns = input("Masuk shift mana (ketik nama baru untuk buat shift baru): ").strip()
             if ns == "":
                 print("Nama shift tidak boleh kosong, pegawai dibatalkan.")
                 continue
-            s = cafe.cari_shift(ns)
-            if s is None:
-                s = ShiftKerja(ns)
-                cafe.atur_shift(s)
-            s.tambah(orang)
-            print(orang.info() + " masuk " + s.nama_shift)
+            shift = cafe.tambah_pegawai(orang, ns)
+            print(orang.info() + " masuk " + shift.nama_shift)
         elif p == "2":
             cafe.laporan()
         elif p == "3":
@@ -325,7 +364,7 @@ def menu(cafe, manager, db):
                 print("Tidak ketemu (mungkin sudah dipecat).")
                 continue
             print(manager.evaluasi(orang))
-            if orang.get_poin() >= 100:
+            if orang.get_poin() >= manager.aturan.batas:
                 tgl = input("Tanggal pecat (misal 07-10-2026): ").strip()
                 if tgl == "":
                     tgl = "tanpa-tanggal"
@@ -400,7 +439,7 @@ def menu(cafe, manager, db):
 if __name__ == "__main__":
     PATH = "data/karyawan.json"
     cafe = SistemCafe("Belbel Cafe")
-    manager = StoreManager("Pak Anton")
+    manager = StoreManager("Pak Anton", muat_aturan())
     db = DatabaseJSON(PATH)
     ok = db.muat(cafe)
     if not ok:

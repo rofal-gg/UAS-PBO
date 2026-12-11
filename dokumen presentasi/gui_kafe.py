@@ -13,9 +13,7 @@ Cara jalan:
     python gui_kafe.py
 """
 
-import io
 import sys
-from contextlib import redirect_stdout
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QColor, QFont
@@ -31,6 +29,7 @@ from PyQt6.QtWidgets import (
 from kafe import (
     SistemCafe, ShiftKerja, StoreManager, DatabaseJSON,
     Waiter, Kasir, Baker, Barista, contoh_awal,
+    buat_dari_form, muat_aturan,
 )
 
 PATH = "data/karyawan.json"
@@ -307,15 +306,6 @@ def format_rupiah(nominal):
     return "Rp " + s
 
 
-def tangkap_cetak(fungsi):
-    """Jalankan fungsi yang memakai print() (operasional/laporan asli)
-    lalu kembalikan teksnya agar bisa ditampilkan di GUI."""
-    buf = io.StringIO()
-    with redirect_stdout(buf):
-        fungsi()
-    return buf.getvalue()
-
-
 class KafeWindow(QMainWindow):
     def __init__(self, cafe, manager, db):
         super().__init__()
@@ -457,7 +447,7 @@ class KafeWindow(QMainWindow):
         v.setSpacing(8)
         w.setLayout(v)
 
-        j = QLabel("Data & Laporan Pegawai  —  setara Menu 2 (cafe.laporan)")
+        j = QLabel("Data & Laporan Pegawai  —  setara Menu 2 (teks_laporan)")
         j.setStyleSheet("font-size: 11pt; font-weight: 700; color: #1B2F4B;")
         s = QLabel("Filter berdasarkan shift atau cari nama / ID. Tabel hanya-baca, sumber tetap dari objek ShiftKerja.")
         s.setProperty("class", "subSekksi")
@@ -590,12 +580,12 @@ class KafeWindow(QMainWindow):
         )
         kiri.addWidget(self.label_eval_info)
 
-        self.btn_nilai = QPushButton("★  Nilai +25  (StoreManager.evaluasi)")
+        self.btn_nilai = QPushButton("★  Nilai +bobot  (StoreManager.evaluasi)")
         self.btn_nilai.setObjectName("btnEmas")
         self.btn_nilai.clicked.connect(self.nilai_pegawai)
         kiri.addWidget(self.btn_nilai)
 
-        box_pecat = QGroupBox("Pecat bila poin = 100")
+        box_pecat = QGroupBox("Pecat bila poin mencapai batas")
         h2 = QHBoxLayout()
         self.in_tanggal = QLineEdit()
         self.in_tanggal.setPlaceholderText("Tanggal pecat, misal 07-10-2026")
@@ -614,9 +604,9 @@ class KafeWindow(QMainWindow):
 
         tips = self._panel_tips(
             "Aturan Penilaian Formal",
-            "• Setiap evaluasi menaikkan poin +25 (0 → 25 → 50 → 75 → 100).\n"
-            "• Poin 100 berarti DIPECAT: pegawai dihapus dari shift\n"
-            "  dan masuk arsip riwayat pemecatan.\n"
+            "• Evaluasi menaikkan poin sesuai bobot di data/aturan.json (bawaan +25).\n"
+            "• Batas pemecatan juga diatur di berkas tersebut (bawaan 100).\n"
+            "• Pegawai dihapus dari shift dan masuk arsip riwayat pemecatan.\n"
             "• Wajib isi tanggal pemecatan sebagai dokumen resmi.\n"
             "• Gunakan tombol Cari dulu untuk memastikan ID valid.",
         )
@@ -661,7 +651,7 @@ class KafeWindow(QMainWindow):
         h.addWidget(box_shift, 2)
 
         kanan = QVBoxLayout()
-        lab = QLabel("Operasional harian  —  Menu 4 (cafe.operasional asli)")
+        lab = QLabel("Operasional harian  —  Menu 4 (teks_operasional)")
         lab.setStyleSheet("font-weight:700; color:#1B2F4B;")
         kanan.addWidget(lab)
         self.teks_ops = QTextBrowser()
@@ -734,9 +724,9 @@ class KafeWindow(QMainWindow):
 
         self.refresh_tabel()
         self.perbarui_statistik()
-        # Panggil fungsi asli tanpa mengubah logika, tampilkan outputnya.
-        self.teks_laporan.setText(tangkap_cetak(self.cafe.laporan))
-        self.teks_ops.setText(tangkap_cetak(self.cafe.operasional))
+        # Facade teks: tidak perlu menangkap print() lagi.
+        self.teks_laporan.setText(self.cafe.teks_laporan())
+        self.teks_ops.setText(self.cafe.teks_operasional())
 
     def perbarui_statistik(self):
         total = sum(len(s.daftar) for s in self.cafe.jadwal)
@@ -770,7 +760,7 @@ class KafeWindow(QMainWindow):
             item_poin = QTableWidgetItem(str(p.get_poin()))
             item_poin.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
             poin = p.get_poin()
-            if poin >= 100:
+            if poin >= self.manager.aturan.batas:
                 item_poin.setBackground(QColor("#F8D7D5"))
                 item_poin.setForeground(QColor("#9E2B25"))
             elif poin >= 50:
@@ -802,16 +792,12 @@ class KafeWindow(QMainWindow):
             return
 
         peran = self.combo_peran.currentText()
+        spes = None
         if peran == "Baker":
             spes = self.in_spes.text().strip() or "Pastry"
-            orang = Baker(nama, ide, gaji, spes)
         elif peran == "Barista":
             spes = self.in_spes.text().strip() or "Menyeduh Kopi"
-            orang = Barista(nama, ide, gaji, spes)
-        elif peran == "Kasir":
-            orang = Kasir(nama, ide, gaji)
-        else:
-            orang = Waiter(nama, ide, gaji)
+        orang = buat_dari_form(nama, ide, gaji, peran, spes)
 
         ns = self.in_shift_baru.text().strip()
         if ns == "":
@@ -819,11 +805,7 @@ class KafeWindow(QMainWindow):
         if ns == "":
             QMessageBox.warning(self, "Ditolak", "Nama shift tidak boleh kosong.")
             return
-        s = self.cafe.cari_shift(ns)
-        if s is None:
-            s = ShiftKerja(ns)
-            self.cafe.atur_shift(s)
-        s.tambah(orang)
+        s = self.cafe.tambah_pegawai(orang, ns)
 
         QMessageBox.information(self, "Berhasil", orang.info() + " masuk " + s.nama_shift)
         self.in_nama.clear()
@@ -855,10 +837,10 @@ class KafeWindow(QMainWindow):
         hasil = self.manager.evaluasi(orang)
         QMessageBox.information(self, "Evaluasi", hasil)
         self.cari_eval()
-        if orang.get_poin() >= 100:
+        if orang.get_poin() >= self.manager.aturan.batas:
             QMessageBox.information(
-                self, "Poin 100",
-                "Poin sudah 100. Isi tanggal lalu tekan Pecat.")
+                self, "Poin mencapai batas",
+                "Poin sudah mencapai batas. Isi tanggal lalu tekan Pecat.")
         self._set_status("Evaluasi: " + hasil)
         self.refresh_semua()
         self.cari_eval()
@@ -983,7 +965,7 @@ def main():
     font = QFont("Segoe UI", 10)
     app.setFont(font)
     cafe = SistemCafe("Belbel Cafe")
-    manager = StoreManager("Pak Anton")
+    manager = StoreManager("Pak Anton", muat_aturan())
     db = DatabaseJSON(PATH)
     ok = db.muat(cafe)
     if not ok:

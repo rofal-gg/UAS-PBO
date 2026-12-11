@@ -39,7 +39,8 @@ Python lokal, bukan HTTP enterprise. Hsu dkk. memberi ide memakai AST sebagai bu
 metode dependency penuhnya tidak kami reproduksi. Wedyan dan Abufakher memberi alasan untuk
 berbahasa deskriptif: hasil evaluasi pola desain di literatur saling bertentangan. Paper lama
 proyek kami pakai sebagai pembanding lokal. Yang kami pinjam dari jurnal bukan angka hasilnya,
-melainkan cara mengukur dan disiplin membaca bukti."
+melainkan cara mengukur dan disiplin membaca bukti. Kode registry, AturanEvaluasi, dan facade
+teks kami tulis sendiri berdasarkan definisi GoF [1], bukan disalin dari jurnal."
 
 ## Slide 5 — Proses Penyusunan
 
